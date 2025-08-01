@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Administrador</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3f37c9;
+      --accent-color: #4895ef;
+      --danger-color: #f72585;
+      --light-color: #f8f9fa;
+      --dark-color: #212529;
+      --success-color: #4cc9f0;
+      --warning-color: #f8961e;
+      --border-radius: 12px;
+      --box-shadow: 0 10px 20px rgba(0,0,0,0.1), 0 6px 6px rgba(0,0,0,0.05);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #f5f7fa;
+      color: var(--dark-color);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--box-shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    .content {
+      padding: 2.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .welcome-message {
+      font-size: 1.2rem;
+      color: var(--dark-color);
+      margin-bottom: 2rem;
+      background: white;
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .admin-panels {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .panel {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 2rem;
+      transition: var(--transition);
+    }
+
+    .panel:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .panel-title {
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .panel-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary-color);
+    }
+
+    .btn-success {
+      background-color: var(--success-color);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background-color: #3aa8d8;
+    }
+
+    .btn-warning {
+      background-color: var(--warning-color);
+      color: white;
+    }
+
+    .btn-warning:hover {
+      background-color: #e07e0c;
+    }
+
+    .btn-danger {
+      background-color: var(--danger-color);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background-color: #d91a6d;
+    }
+
+    .user-list {
+      list-style: none;
+    }
+
+    .user-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .user-item:last-child {
+      border-bottom: none;
+    }
+
+    .user-details {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-avatar-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .user-role {
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .role-admin {
+      background-color: rgba(244, 106, 106, 0.2);
+      color: #f72585;
+    }
+
+    .role-user {
+      background-color: rgba(76, 201, 240, 0.2);
+      color: #4cc9f0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .stat-card {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      background: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin: 0.5rem 0;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+
+    .chart-container {
+      height: 250px;
+      margin-top: 1.5rem;
+      position: relative;
+    }
+
+    .settings-form {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #495057;
+    }
+
+    .form-control {
+      padding: 0.8rem 1rem;
+      border: 1px solid #ced4da;
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(72, 149, 239, 0.2);
+    }
+
+    .logout-btn {
+      background-color: var(--danger-color);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 6px rgba(247, 37, 133, 0.3);
+    }
+
+    .logout-btn:hover {
+      background-color: #d91a6d;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 14px rgba(247, 37, 133, 0.3);
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      width: 90%;
+      max-width: 500px;
+      padding: 2rem;
+      transform: translateY(-20px);
+      transition: var(--transition);
+    }
+
+    .modal.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #6c757d;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .content {
+        padding: 2rem;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .admin-panels {
+        grid-template-columns: 1fr;
+      }
+      
+      .panel {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+        text-align: center;
+      }
+      
+      .welcome-message {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+      
+      .content {
+        padding: 1.5rem;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .panel-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      
+      .panel-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .user-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      
+      .user-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+      
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Dashboard de Administrador</h1>
+    <button class="logout-btn" id="logoutBtn">
+      <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+    </button>
+  </div>
+  
+  <div class="content">
+    <div class="welcome-message">
+      <div>
+        <h2>Bienvenido, <span id="adminName">Administrador</span></h2>
+        <p>Último acceso: <span id="lastAccess">Hoy a las 10:30 AM</span></p>
+      </div>
+      <div class="user-info">
+        <div class="user-avatar" id="adminAvatar">A</div>
+      </div>
+    </div>
+    
+    <div class="admin-panels">
+      <!-- Panel de Gestión de Usuarios -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">
+            <i class="fas fa-users"></i> Gestión de Usuarios
+          </h3>
+          <div class="panel-actions">
+            <button class="btn btn-primary" id="addUserBtn">
+              <i class="fas fa-plus"></i> Nuevo
+            </button>
+          </div>
+        </div>
+        <ul class="user-list" id="userList">
+          <!-- Los usuarios se cargarán dinámicamente aquí -->
+        </ul>
+      </div>
+      
+      <!-- Panel de Configuración del Sistema -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">
+            <i class="fas fa-cog"></i> Configuración del Sistema
+          </h3>
+        </div>
+        <form class="settings-form" id="systemSettings">
+          <div class="form-group">
+            <label for="siteName">Nombre del Sitio</label>
+            <input type="text" id="siteName" class="form-control" value="Mi Aplicación">
+          </div>
+          <div class="form-group">
+            <label for="maintenanceMode">Modo Mantenimiento</label>
+            <select id="maintenanceMode" class="form-control">
+              <option value="false">Desactivado</option>
+              <option value="true">Activado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="userRegistration">Registro de Usuarios</label>
+            <select id="userRegistration" class="form-control">
+              <option value="true">Permitido</option>
+              <option value="false">No permitido</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> Guardar Configuración
+          </button>
+        </form>
+      </div>
+      
+      <!-- Panel de Reportes y Estadísticas -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">
+            <i class="fas fa-chart-bar"></i> Reportes y Estadísticas
+          </h3>
+          <div class="panel-actions">
+            <button class="btn btn-success" id="generateReportBtn">
+              <i class="fas fa-file-export"></i> Exportar
+            </button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <i class="fas fa-users fa-2x" style="color: var(--primary-color);"></i>
+            <div class="stat-value" id="totalUsers">0</div>
+            <div class="stat-label">Usuarios Registrados</div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-user-shield fa-2x" style="color: var(--danger-color);"></i>
+            <div class="stat-value" id="adminUsers">0</div>
+            <div class="stat-label">Administradores</div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-sign-in-alt fa-2x" style="color: var(--success-color);"></i>
+            <div class="stat-value" id="todayLogins">0</div>
+            <div class="stat-label">Inicios Hoy</div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-calendar-day fa-2x" style="color: var(--warning-color);"></i>
+            <div class="stat-value" id="newThisWeek">0</div>
+            <div class="stat-label">Nuevos esta semana</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="usersChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal para agregar/editar usuario -->
+  <div class="modal" id="userModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Agregar Nuevo Usuario</h3>
+        <button class="modal-close" id="closeModal">&times;</button>
+      </div>
+      <form id="userForm">
+        <input type="hidden" id="userId">
+        <div class="form-group">
+          <label for="userEmail">Email</label>
+          <input type="email" id="userEmail" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="userPassword">Contraseña</label>
+          <input type="password" id="userPassword" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="userRole">Rol</label>
+          <select id="userRole" class="form-control" required>
+            <option value="user">Usuario</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-top: 1.5rem;">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i class="fas fa-save"></i> Guardar Usuario
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Datos de ejemplo (en una app real estos vendrían de tu API)
+    let users = [
+      { id: 1, email: 'admin@example.com', role: 'admin', createdAt: '2023-05-15' },
+      { id: 2, email: 'usuario1@example.com', role: 'user', createdAt: '2023-06-20' },
+      { id: 3, email: 'usuario2@example.com', role: 'user', createdAt: '2023-07-10' }
+    ];
+
+    // Función para decodificar el token JWT
+    function parseJwt(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+        
+        return JSON.parse(jsonPayload);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Cargar usuarios desde el servidor
+    async function loadUsersFromServer() {
+      try {
+        const token = localStorage.getItem('token');
+        const response = await fetch('http://localhost:3000/api/admin-dashboard/users', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        
+        if (!response.ok) {
+          throw new Error('Error al cargar usuarios');
+        }
+        
+        const data = await response.json();
+        users = data.users;
+        renderUsers();
+        updateStats();
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Error al cargar usuarios');
+      }
+    }
+
+    // Renderizar lista de usuarios
+    function renderUsers() {
+      const userList = document.getElementById('userList');
+      userList.innerHTML = '';
+      
+      users.forEach(user => {
+        const li = document.createElement('li');
+        li.className = 'user-item';
+        
+        const initials = user.email.charAt(0).toUpperCase();
+        const roleClass = user.role === 'admin' ? 'role-admin' : 'role-user';
+        const roleText = user.role === 'admin' ? 'Administrador' : 'Usuario';
+        
+        li.innerHTML = `
+          <div class="user-details">
+            <div class="user-avatar-sm" style="background-color: ${user.role === 'admin' ? '#f72585' : '#4895ef'}">${initials}</div>
+            <div>
+              <div>${user.email}</div>
+              <div class="user-role ${roleClass}">${roleText}</div>
+            </div>
+          </div>
+          <div class="user-actions">
+            <button class="btn btn-warning edit-user" data-id="${user.id}">
+              <i class="fas fa-edit"></i> Editar
+            </button>
+            <button class="btn btn-danger delete-user" data-id="${user.id}">
+              <i class="fas fa-trash"></i> Eliminar
+            </button>
+          </div>
+        `;
+        
+        userList.appendChild(li);
+      });
+      
+      // Agregar event listeners a los botones
+      document.querySelectorAll('.edit-user').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const userId = parseInt(e.target.dataset.id || e.target.parentElement.dataset.id);
+          editUser(userId);
+        });
+      });
+      
+      document.querySelectorAll('.delete-user').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const userId = parseInt(e.target.dataset.id || e.target.parentElement.dataset.id);
+          deleteUser(userId);
+        });
+      });
+    }
+
+    // Actualizar estadísticas
+    function updateStats() {
+      document.getElementById('totalUsers').textContent = users.length;
+      document.getElementById('adminUsers').textContent = users.filter(u => u.role === 'admin').length;
+      document.getElementById('todayLogins').textContent = Math.floor(Math.random() * 50); // Ejemplo
+      document.getElementById('newThisWeek').textContent = Math.floor(Math.random() * 20); // Ejemplo
+      
+      // Actualizar gráfico
+      updateChart();
+    }
+
+    // Actualizar gráfico de usuarios
+    function updateChart() {
+      const ctx = document.getElementById('usersChart').getContext('2d');
+      
+      // Datos de ejemplo para el gráfico
+      const userCountByMonth = {
+        'Ene': 5,
+        'Feb': 8,
+        'Mar': 12,
+        'Abr': 15,
+        'May': 20,
+        'Jun': 25,
+        'Jul': 30,
+        'Ago': 35,
+        'Sep': 40,
+        'Oct': 45,
+        'Nov': 50,
+        'Dic': 55
+      };
+      
+      if (window.usersChart) {
+        window.usersChart.destroy();
+      }
+      
+      window.usersChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: Object.keys(userCountByMonth),
+          datasets: [{
+            label: 'Usuarios registrados',
+            data: Object.values(userCountByMonth),
+            backgroundColor: 'rgba(67, 97, 238, 0.2)',
+            borderColor: 'rgba(67, 97, 238, 1)',
+            borderWidth: 2,
+            tension: 0.4,
+            fill: true
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+
+    // Editar usuario
+    function editUser(userId) {
+      const user = users.find(u => u.id === userId);
+      if (!user) return;
+      
+      document.getElementById('modalTitle').textContent = 'Editar Usuario';
+      document.getElementById('userId').value = user.id;
+      document.getElementById('userEmail').value = user.email;
+      document.getElementById('userPassword').value = '';
+      document.getElementById('userPassword').required = false;
+      document.getElementById('userRole').value = user.role;
+      
+      document.getElementById('userModal').classList.add('active');
+    }
+
+    // Eliminar usuario
+    async function deleteUser(userId) {
+      if (!confirm('¿Estás seguro de que deseas eliminar este usuario?')) return;
+      
+      try {
+        const token = localStorage.getItem('token');
+        const response = await fetch(`http://localhost:3000/api/admin-dashboard/users/${userId}`, {
+          method: 'DELETE',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        
+        if (!response.ok) {
+          throw new Error('Error al eliminar usuario');
+        }
+        
+        await loadUsersFromServer();
+        alert('Usuario eliminado correctamente');
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Error al eliminar usuario');
+      }
+    }
+
+    // Guardar usuario (crear o actualizar)
+    async function saveUser(e) {
+      e.preventDefault();
+      
+      const userId = document.getElementById('userId').value;
+      const email = document.getElementById('userEmail').value;
+      const password = document.getElementById('userPassword').value;
+      const role = document.getElementById('userRole').value;
+      
+      try {
+        const token = localStorage.getItem('token');
+        let response;
+        
+        if (userId) {
+          // Actualizar usuario existente
+          response = await fetch(`http://localhost:3000/api/admin-dashboard/users/${userId}`, {
+            method: 'PUT',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ email, password, role })
+          });
+        } else {
+          // Crear nuevo usuario
+          response = await fetch('http://localhost:3000/api/admin-dashboard/users', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ email, password, role })
+          });
+        }
+        
+        if (!response.ok) {
+          throw new Error(userId ? 'Error al actualizar usuario' : 'Error al crear usuario');
+        }
+        
+        await loadUsersFromServer();
+        document.getElementById('userModal').classList.remove('active');
+        document.getElementById('userForm').reset();
+        alert(userId ? 'Usuario actualizado correctamente' : 'Usuario creado correctamente');
+      } catch (error) {
+        console.error('Error:', error);
+        alert(error.message);
+      }
+    }
+
+    // Verificar autenticación y rol al cargar la página
+    document.addEventListener('DOMContentLoaded', async function() {
+      const token = localStorage.getItem('token');
+      
+      if (!token) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const payload = parseJwt(token);
+      
+      if (!payload || !payload.role) {
+        console.error('Token inválido o sin información de rol');
+        localStorage.removeItem('token');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      if (payload.role !== 'admin') {
+        window.location.href = 'user-dashboard.html';
+        return;
+      }
+
+      // Mostrar información del administrador
+      if (payload.email) {
+        document.getElementById('adminName').textContent = payload.email.split('@')[0];
+        const avatar = document.getElementById('adminAvatar');
+        avatar.textContent = payload.email.charAt(0).toUpperCase();
+        avatar.style.backgroundColor = '#f72585'; // Color rojo para admin
+      }
+
+      // Establecer última hora de acceso
+      const now = new Date();
+      document.getElementById('lastAccess').textContent = `Hoy a las ${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
+      
+      // Cargar datos del dashboard
+      await loadUsersFromServer();
+      
+      // Configurar event listeners
+      document.getElementById('addUserBtn').addEventListener('click', () => {
+        document.getElementById('modalTitle').textContent = 'Agregar Nuevo Usuario';
+        document.getElementById('userId').value = '';
+        document.getElementById('userPassword').required = true;
+        document.getElementById('userModal').classList.add('active');
+      });
+      
+      document.getElementById('closeModal').addEventListener('click', () => {
+        document.getElementById('userModal').classList.remove('active');
+        document.getElementById('userForm').reset();
+      });
+      
+      document.getElementById('userForm').addEventListener('submit', saveUser);
+      
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('token');
+        window.location.href = 'index.html';
+      });
+      
+      document.getElementById('generateReportBtn').addEventListener('click', () => {
+        alert('Generando reporte... (esta funcionalidad se conectaría con tu backend)');
+      });
+      
+      document.getElementById('systemSettings').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Configuración guardada (esta funcionalidad se conectaría con tu backend)');
+      });
+    });
+  </script>
+</body>
+</html>

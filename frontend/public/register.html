@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
+  <title>Registro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3a56d4;
+      --secondary: #28a745;
+      --secondary-dark: #218838;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+      --error: #f72585;
+      --border-radius: 12px;
+      --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      background-color: #f5f7fa;
+      color: var(--dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 20px;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(67, 97, 238, 0.05) 0%, rgba(67, 97, 238, 0.05) 90%),
+        radial-gradient(circle at 90% 80%, rgba(247, 37, 133, 0.05) 0%, rgba(247, 37, 133, 0.05) 90%);
+    }
+
+    .container {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 450px;
+      transition: var(--transition);
+      position: relative;
+      margin-top: 60px;
+    }
+
+    .container:hover {
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo-container {
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 5px solid white;
+      overflow: hidden;
+    }
+
+    .logo-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h2 {
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      color: var(--dark);
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    #registerForm {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      border: 2px solid var(--light-gray);
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      transition: var(--transition);
+      background-color: var(--light);
+      appearance: none;
+    }
+
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236c757d' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 12px;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+      background-color: white;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+      font-size: 1.2rem;
+    }
+
+    button[type="submit"] {
+      background: linear-gradient(to right, var(--secondary), var(--secondary-dark));
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(0);
+    }
+
+    .links {
+      margin-top: 1.5rem;
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    .links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .links a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    #errorMessage {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      text-align: center;
+      font-weight: 500;
+      background-color: rgba(247, 37, 133, 0.1);
+      color: var(--error);
+      border: 1px solid rgba(247, 37, 133, 0.3);
+      display: none;
+    }
+
+    /* Efectos adicionales */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.5rem;
+      }
+      
+      .logo-container {
+        width: 80px;
+        height: 80px;
+        top: -40px;
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      
+      .form-group input,
+      .form-group select {
+        padding: 0.8rem 0.8rem 0.8rem 2.5rem;
+      }
+      
+      .input-icon {
+        font-size: 1rem;
+        left: 12px;
+      }
+      
+      button[type="submit"] {
+        padding: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Logo circular centrado arriba -->
+    <div class="logo-container">
+      <img src="./assets/images/logo.jpg" alt="Nature Defender Logo">
+    </div>
+    
+    <h2>Registro</h2>
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="email">Correo Electrónico</label>
+        <div class="input-icon">
+          <i class="far fa-envelope"></i>
+        </div>
+        <input type="email" id="email" required placeholder="tucorreo@ejemplo.com">
+      </div>
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <div class="input-icon">
+          <i class="fas fa-lock"></i>
+        </div>
+        <input type="password" id="password" required placeholder="••••••••">
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirmar Contraseña</label>
+        <div class="input-icon">
+          <i class="fas fa-lock"></i>
+        </div>
+        <input type="password" id="confirmPassword" required placeholder="••••••••">
+      </div>
+      <button type="submit">
+        <i class="fas fa-user-plus"></i> Registrarse
+      </button>
+    </form>
+    <div class="links">
+      <a href="index.html"><i class="fas fa-sign-in-alt"></i> ¿Ya tienes una cuenta? Inicia sesión</a>
+    </div>
+    <div id="errorMessage" class="error"></div>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const role = document.getElementById('role').value;
+      const errorMessage = document.getElementById('errorMessage');
+      const submitBtn = document.querySelector('#registerForm button[type="submit"]');
+      
+      // Limpiar mensajes anteriores
+      errorMessage.style.display = 'none';
+      
+      if (password !== confirmPassword) {
+        errorMessage.textContent = 'Las contraseñas no coinciden';
+        errorMessage.style.display = 'block';
+        return;
+      }
+      
+      try {
+        // Mostrar estado de carga
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registrando...';
+        
+        const response = await fetch('http://localhost:3000/api/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password, role })
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+          throw new Error(data.message || 'Error al registrar usuario');
+        }
+        
+        // Mostrar mensaje de éxito
+        errorMessage.textContent = 'Usuario registrado exitosamente';
+        errorMessage.style.backgroundColor = 'rgba(76, 201, 240, 0.1)';
+        errorMessage.style.color = '#4cc9f0';
+        errorMessage.style.borderColor = 'rgba(76, 201, 240, 0.3)';
+        errorMessage.style.display = 'block';
+        
+        // Redirigir después de 1.5 segundos
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1500);
+        
+      } catch (error) {
+        errorMessage.textContent = error.message;
+        errorMessage.style.display = 'block';
+      } finally {
+        // Restaurar botón
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Registrarse';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
